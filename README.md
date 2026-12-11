@@ -253,7 +253,7 @@ run-isa / cov-test / cov-check / cosim) で、`logs/` を artifact として残�
 バージョンを変えれば自動で作り直される。
 
 Linux ブートはカーネルビルドと 8e8 サイクル級の実行で桁違いに長いため、`verify`
-とは分け、週次スケジュールと `workflow_dispatch` でのみ回す `linux-boot` ジョブに
+とは分け、`workflow_dispatch` による手動実行でのみ回す `linux-boot` ジョブに
 してある。
 
 ### カバレッジの予算
