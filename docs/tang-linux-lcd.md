@@ -44,7 +44,7 @@ UART検査を行った。これは限定アドレス・単一基板での確認�
 ### 検証と再現
 
 通常CIの`verify`ジョブはCPU回帰とFPGA platform試験を実行し、DDRの単体・結合試験も含む。
-`fpga-synth`と`linux-boot`はschedule／workflow_dispatch用であり、通常PRではskipされる。
+`fpga-synth`と`linux-boot`はworkflow_dispatch（手動実行）用であり、通常PRではskipされる。
 GOWINでの配置配線とUSB実機試験はローカルで行い、CI成功と区別して記録する。
 
 直近の診断を再実行する場合、固定開発コンテナ内で次を実行する。

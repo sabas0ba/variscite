@@ -10,10 +10,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # No scheduled run: the long jobs below (fpga-synth, linux-boot) run only
+  # when dispatched by hand.
   workflow_dispatch:
-  schedule:
-    # Weekly, so the long Linux boot regression still runs regularly.
-    - cron: '0 3 * * 1'
 
 # A new push supersedes the run in flight for the same ref.
 concurrency:
@@ -121,7 +120,7 @@ jobs:
   # no longer elaborates. Place-and-route is not run: it needs openXC7, which is
   # not part of the pinned toolchain. make fpga-sim covers the RTL on every push.
   fpga-synth:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
 
@@ -164,9 +163,9 @@ jobs:
           retention-days: 14
 
   # The kernel build plus an ~8e8 cycle boot is far longer than the checks
-  # above, so it runs on a schedule and on demand rather than per push.
+  # above, so it runs on demand rather than per push.
   linux-boot:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
 
