@@ -200,8 +200,7 @@ Verilatorのメモリモデルから各描画完了時のRGB565データを取�
 
 固定開発コンテナで実行する（依存追加なし）。既存UART版のImageを上書きせず別directoryへ出す。
 `make linux-lcd-build linux-lcd-boot`でもbuildとGUI結合試験を実行できる。
-通常PRのCIにはROM・表示RTL・console driverの単体試験を、workflow_dispatch（手動実行）の
-`linux-boot` jobにはfbcon / GUI起動とframebuffer capture照合までを組み込む。
+CIの`verify` jobにはROM・表示RTL・console driverの単体試験を、`linux-boot` jobにはfbcon / GUI起動とframebuffer capture照合までを組み込む。
 
 ```bash
 WITH_LCD=1 bash scripts/build_tang_boot.sh

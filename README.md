@@ -243,8 +243,9 @@ scripts/cosim.py <elf> <dut-trace> --spike-log <path>   # 単体のトレース�
 
 ## CI
 
-`.github/workflows/ci.yml` が push と pull request で `verify` ジョブを回す。
-内容は `make all` と同じ (lint / veryl-test / plic-multi-test / tb / isa-build /
+`.github/workflows/ci.yml` は `workflow_dispatch` による手動実行でのみ回る。push と
+pull request では走らないため、push の前に手元で `make all` を実行する。
+`verify` ジョブの内容は `make all` と同じ (lint / veryl-test / plic-multi-test / tb / isa-build /
 run-isa / cov-test / cov-check / cosim) で、`logs/` を artifact として残す。
 
 ツールチェーンは `$HOME/toolchain` に入れて cache する。
@@ -253,8 +254,7 @@ run-isa / cov-test / cov-check / cosim) で、`logs/` を artifact として残�
 バージョンを変えれば自動で作り直される。
 
 Linux ブートはカーネルビルドと 8e8 サイクル級の実行で桁違いに長いため、`verify`
-とは分け、`workflow_dispatch` による手動実行でのみ回す `linux-boot` ジョブに
-してある。
+とは分けた `linux-boot` ジョブにしてある。
 
 ### カバレッジの予算
 
