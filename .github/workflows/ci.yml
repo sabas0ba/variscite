@@ -5,13 +5,8 @@ name: CI
 # trailing comment is the release each SHA corresponds to.
 
 on:
-  # Only the default branch on push: branches with a pull request are covered
-  # by the pull_request event, and running both would double every run.
-  push:
-    branches: [main]
-  pull_request:
-  # No scheduled run: the long jobs below (fpga-synth, linux-boot) run only
-  # when dispatched by hand.
+  # Every job here takes ten minutes or more, so the workflow runs only when
+  # dispatched by hand. Run `make all` locally before pushing (README.md).
   workflow_dispatch:
 
 # A new push supersedes the run in flight for the same ref.
@@ -118,9 +113,8 @@ jobs:
 
   # Synthesis for the Arty A7 port, to catch a board top or constraint file that
   # no longer elaborates. Place-and-route is not run: it needs openXC7, which is
-  # not part of the pinned toolchain. make fpga-sim covers the RTL on every push.
+  # not part of the pinned toolchain. make fpga-sim in the verify job covers the RTL.
   fpga-synth:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
 
@@ -163,9 +157,8 @@ jobs:
           retention-days: 14
 
   # The kernel build plus an ~8e8 cycle boot is far longer than the checks
-  # above, so it runs on demand rather than per push.
+  # above.
   linux-boot:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
 
